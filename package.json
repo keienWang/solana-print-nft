@@ -5,6 +5,16 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "pm2:start": "pm2 start ecosystem.config.js",
+    "pm2:stop": "pm2 stop solana-print-server",
+    "pm2:restart": "pm2 restart solana-print-server",
+    "pm2:logs": "pm2 logs solana-print-server",
+    "docker:build": "docker build -t solana-print-server .",
+    "docker:run": "docker run -p 3000:3000 -v $(pwd)/nftPriv.json:/app/nftPriv.json solana-print-server",
+    "docker:compose": "docker-compose up -d",
+    "docker:compose:down": "docker-compose down",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

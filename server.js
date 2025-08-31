@@ -33,6 +33,15 @@ const umi = createUmi('https://api.devnet.solana.com')
   umi.use(signerIdentity(userWalletSigner)).use(mplTokenMetadata())
   
 
+// ===== 健康检查路由 =====
+app.get("/health", (req, res) => {
+  res.status(200).json({ 
+    status: "healthy", 
+    timestamp: new Date().toISOString(),
+    service: "solana-print-server"
+  });
+});
+
 // ===== 路由：/print =====
 app.post("/print", async (req, res) => {
   try {
